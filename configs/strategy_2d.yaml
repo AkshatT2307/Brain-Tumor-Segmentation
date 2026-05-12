@@ -1,0 +1,49 @@
+# ═══════════════════════════════════════════════════════════════════════
+# BraTS 2D Baseline Configuration
+# Single axial slice, 4 modality channels
+# ═══════════════════════════════════════════════════════════════════════
+
+strategy: "baseline_2d"
+seed: 42
+
+data:
+  data_dir: "/opt/watchdog/users/cerussite/ply_project/BraTS2020_training_data/content/data"
+  batch_size: 4
+  num_workers: 2
+  val_ratio: 0.2
+  apply_clahe: false  # Disabled for CPU speed
+  # Limit samples for quick CPU run:
+  max_train_samples: 20
+  max_val_samples: 10
+
+model:
+  size: "S"              # S, B, M, or L (S for CPU)
+  n_classes: 3           # WT, TC, ET
+  kernel_size: 3         # 3×3 for speed
+  deep_supervision: false
+
+loss:
+  phase_epochs: [4, 7]  # Phase 1: 0-3, Phase 2: 4-6, Phase 3: 7+
+  dice_weight: 1.0
+  aux_weight: 1.0
+  fdbs:
+    init_alpha: 0.3
+    sharpness: 10.0
+    per_channel: true
+    n_channels: 3
+
+optimizer:
+  lr: 0.001
+  weight_decay: 0.0001
+
+scheduler:
+  type: "poly"
+  warmup_epochs: 2
+  exponent: 0.9
+
+max_epochs: 10
+val_interval: 2
+plot_interval: 2
+grad_clip: 1.0
+use_amp: false
+output_dir: "./checkpoints/baseline_2d"

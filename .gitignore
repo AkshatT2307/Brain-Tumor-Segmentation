@@ -1,0 +1,65 @@
+# ═══════════════════════════════════════════════════════════════════════
+# BraTS 2.5D Segmentation — .gitignore
+# ═══════════════════════════════════════════════════════════════════════
+
+# ── Python bytecode ──────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# ── Model checkpoints & tensors ─────────────────────────────────────
+checkpoints/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.bin
+
+# ── Images & figures (generated) ────────────────────────────────────
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.tiff
+*.svg
+
+# ── Allow figs/ for README images ───────────────────────────────────
+!figs/
+!figs/**
+
+# ── PDFs ────────────────────────────────────────────────────────────
+*.pdf
+
+# ── Data files ──────────────────────────────────────────────────────
+*.h5
+*.hdf5
+*.nii
+*.nii.gz
+*.npy
+*.npz
+data/verification_outputs/
+
+# ── Training logs & outputs ─────────────────────────────────────────
+*.json
+predictions/
+results/
+logs/
+wandb/
+runs/
+
+# ── IDE / OS ────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ── Virtual environments ────────────────────────────────────────────
+venv/
+env/
+.env/
+*.egg-info/

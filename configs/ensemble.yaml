@@ -1,0 +1,26 @@
+# ═══════════════════════════════════════════════════════════════════════
+# BraTS Test-Time Ensemble Configuration
+# Averages predictions from all 3 strategies
+# ═══════════════════════════════════════════════════════════════════════
+
+strategies:
+  - name: "baseline_2d"
+    checkpoint: "./checkpoints/baseline_2d/best_model.pth"
+    config: "configs/strategy_2d.yaml"
+    weight: 1.0
+
+  - name: "triplanar"
+    checkpoint: "./checkpoints/triplanar/best_model.pth"
+    config: "configs/strategy_triplanar.yaml"
+    weight: 1.0
+
+  - name: "zstack"
+    checkpoint: "./checkpoints/zstack/best_model.pth"
+    config: "configs/strategy_zstack.yaml"
+    weight: 1.0
+
+threshold: 0.5
+use_tta: true
+postprocess: true
+
+output_dir: "./predictions/ensemble"
